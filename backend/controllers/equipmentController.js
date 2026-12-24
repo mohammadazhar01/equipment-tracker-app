@@ -1,6 +1,8 @@
 import Equipment from "../models/Euipment.js";
 import { getIO } from "../sockets/socket.js";
 
+
+// GET - /api/equipment/
 export const getEquipment = async (req, res) => {
     try {
         const equipment = await Equipment.find().sort({
@@ -13,6 +15,7 @@ export const getEquipment = async (req, res) => {
     }
 }
 
+// POST - /api/equipment/
 export const addEquipment = async (req, res) => {
     try {
         const { name, type, status } = req.body
@@ -31,6 +34,7 @@ export const addEquipment = async (req, res) => {
     }
 }
 
+// PUT- /api/equipment/:id
 export const updateEquipment = async (req, res) => {
     try {
         const id = req.params.id
@@ -56,6 +60,7 @@ export const updateEquipment = async (req, res) => {
     }
 }
 
+// DELETE - /api/equipment/:id
 export const deleteEquipment = async (req, res) => {
     try {
         const equipment = await Equipment.findByIdAndDelete(

@@ -1,8 +1,12 @@
 import jwt from "jsonwebtoken"
 
 const protect = (req, res, next) => {
+    console.log("hell")
     try {
+
+        
         const token = req.cookies.token;
+        console.log(token)
 
         if (!token) {
             return res.status(401).json({
@@ -21,6 +25,7 @@ const protect = (req, res, next) => {
 
     } catch (error) {
         return res.status(401).json({
+            error1: error.message, 
             message: "Invalid or expired token"
         });
     }

@@ -1,18 +1,22 @@
 import express from "express";
 import http from "http";
 import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
 import userRouter from "./routes/authRoutes.js";
 import equipmentRouter from "./routes/equipmentRoutes.js";
-
-dotenv.config();
 import connectDB from "./config/db.js";
 import { initializeSocket } from "./sockets/socket.js";
 
-const app = express();
+dotenv.config()
+
+const app = express()
+
 const port = process.env.PORT || 4000
 const server = http.createServer(app)
 
 app.use(express.json())
+app.use(cookieParser())
+
 
 app.use("/api/user", userRouter)
 app.use("/api/equipment", equipmentRouter)
