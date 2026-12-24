@@ -11,7 +11,7 @@ const generateToken = (userId) => {
 
 }
 
-//  /api/user/register
+// POST -  /api/user/register
 export const register = async (req, res) => {
     try {
         const {name, email, password} = req.body
@@ -60,7 +60,7 @@ export const register = async (req, res) => {
     }
 }
 
-// /api/user/login
+// POST - /api/user/login
 export const login = async (req, res) => {
     try {
         const { email, password } = req.body
@@ -94,3 +94,19 @@ export const login = async (req, res) => {
         res.status(500).json({ message: error.message })
     }
 }
+
+
+// POST - /api/user/logout
+export const logout = (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/"
+    })
+
+    res.status(200).json({
+        message: "Logged out successfully"
+    })
+}
+
