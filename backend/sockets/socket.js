@@ -1,7 +1,7 @@
 import { Server } from "socket.io";
 
 let io;
- console.log("hittt")
+
 export const initializeSocket = (server) => {
     io = new Server(server, {
         cors: {

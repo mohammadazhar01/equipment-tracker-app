@@ -1,12 +1,9 @@
 import jwt from "jsonwebtoken"
 
 const protect = (req, res, next) => {
-    console.log("hell")
     try {
-
         
         const token = req.cookies.token;
-        console.log(token)
 
         if (!token) {
             return res.status(401).json({

@@ -6,6 +6,7 @@ import {getEquipment, addEquipment, updateEquipment, deleteEquipment} from "../c
 const equipmentRouter = express.Router()
 
 equipmentRouter.use(protect)
+
 equipmentRouter.get("/", getEquipment)
 equipmentRouter.post("/", addEquipment)
 equipmentRouter.put("/:id", updateEquipment)
