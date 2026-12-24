@@ -38,6 +38,13 @@ export const register = async (req, res) => {
         
         const token =  generateToken(user._id)
 
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000,
+        })
+
         res.status(201).json({
             message: "Registration successful",
             token,
@@ -48,6 +55,7 @@ export const register = async (req, res) => {
             }
         })
     } catch(error){
+        console.log("hit")
         res.status(500).json({message: error.message})
     }
 }
@@ -64,6 +72,13 @@ export const login = async (req, res) => {
         }
 
         const token = generateToken(user._id)
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000,
+        })
 
         res.status(200).json({ 
             message: "Login successful",
