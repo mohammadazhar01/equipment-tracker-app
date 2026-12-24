@@ -1,12 +1,15 @@
 import express from "express";
+import http from "http";
 import dotenv from "dotenv";
 import userRouter from "./routes/authRoutes.js";
 
 dotenv.config();
 import connectDB from "./config/db.js";
+import { initializeSocket } from "./sockets/socket.js";
 
 const app = express();
-const port = process.env.PORT || 4000;
+const port = process.env.PORT || 4000
+const server = http.createServer(app)
 
 app.use(express.json())
 
@@ -18,7 +21,9 @@ app.get("/", (req, res) => {
 const startServer = async() => {
     await connectDB()
 
-    app.listen(port, ()=> {
+    initializeSocket(server)
+
+    server.listen(port, ()=> {
         console.log(  `Server running on port ${port}`);
     })
     
