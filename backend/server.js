@@ -1,5 +1,6 @@
 import express from "express";
 import dotenv from "dotenv";
+import userRouter from "./routes/authRoutes.js";
 
 dotenv.config();
 import connectDB from "./config/db.js";
@@ -9,6 +10,10 @@ const port = process.env.PORT || 4000;
 
 app.use(express.json())
 
+app.use("/api/user", userRouter)
+app.get("/", (req, res) => {
+    res.send("API Working")
+})
 
 const startServer = async() => {
     await connectDB()
