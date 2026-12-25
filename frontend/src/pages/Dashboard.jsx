@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { Boxes, CircleCheckBig, Cog, MoveUpRight, Plus,X, Pencil, Trash2, CircleUser} from "lucide-react"
+import {useNavigate} from "react-router-dom";
+import { Boxes, CircleCheckBig, Cog, MoveUpRight, Plus,X, Pencil, Trash2, CircleUser, LogOut} from "lucide-react"
 import useSocket from "../hooks/useSocket";
 import api from "../api/axios";
 
@@ -11,6 +12,7 @@ const statusStyles = {
 };
 
 export default function Dashboard() {
+  const navigate = useNavigate()  
   const [equipment, setEquipment] = useState([]);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
@@ -136,7 +138,17 @@ export default function Dashboard() {
           const newEquipment =
             response.data.equipment ?? response.data.data ?? response.data;
     
-          setEquipment((prev) => [newEquipment, ...prev]);
+          setEquipment((prev) => {
+            const exists = prev.some(
+                (item) => item._id === newEquipment._id
+            );
+        
+            if (exists) {
+              return prev;
+            }
+          
+            return [newEquipment, ...prev];
+          });
         }
     
         closeModal()
@@ -204,6 +216,15 @@ export default function Dashboard() {
         setDeleting(false)
       }
     }
+
+    const handleLogout = async () => {
+        try {
+            await api.post("/user/logout")
+            navigate("/login")
+        } catch (error) {
+            console.error("Logout failed:", error)
+        }
+    }
     
   return (
     <div className="min-h-screen bg-slate-50">
@@ -229,9 +250,19 @@ export default function Dashboard() {
             {isConnected ? "Live Updates" : "Disconnected"}
           </span>
 
-          <div className="ml-4 flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700">
+          <div className="ml-4 flex items-center gap-3">
+           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700">
             <CircleUser />
-          </div>
+           </div>
+        
+           <button
+             onClick={handleLogout}
+             className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+           >
+             <LogOut size={18} />
+             Logout
+          </button>
+         </div>
         </div>
       </header>
 
