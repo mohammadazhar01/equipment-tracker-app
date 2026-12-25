@@ -24,7 +24,7 @@ export const AuthProvider = ({ children }) => {
 
 
     const login = async (credentials) => {
-        const response = await API.post("/auth/login", credentials)
+        const response = await API.post("/user/login", credentials)
 
         setUser(response.data.user)
 
