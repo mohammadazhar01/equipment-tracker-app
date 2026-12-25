@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import {useNavigate} from "react-router-dom";
 import { Boxes, CircleCheckBig, Cog, MoveUpRight, Plus,X, Pencil, Trash2, CircleUser, LogOut} from "lucide-react"
 import useSocket from "../hooks/useSocket";
-import api from "../api/axios";
+import api from "../API/axios.js";
 
 const statusStyles = {
   Available: "bg-green-100 text-green-700",
@@ -555,7 +555,7 @@ export default function Dashboard() {
           onClick={handleDeleteEquipment}
           className="cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
         >
-            
+
           {deleting ? "Deleting..." : "Delete"}
         </button>
       </div>
