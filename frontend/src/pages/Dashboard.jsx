@@ -332,10 +332,6 @@ export default function Dashboard() {
             </select>
           </div>
 
-          {error && (
-            <p className="px-5 pb-4 text-sm text-red-600">{error}</p>
-          )}
-
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-500">
