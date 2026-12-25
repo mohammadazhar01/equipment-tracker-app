@@ -5,8 +5,9 @@ let io;
 export const initializeSocket = (server) => {
     io = new Server(server, {
         cors: {
-            origin: process.env.CLIENT_URL,
-            methods: ["GET", "POST", "PUT", "DELETE"]
+            origin: process.env.FRONTEND_URL,
+            methods: ["GET", "POST", "PUT", "DELETE"],
+            credentials: true,
         }
     });
 
