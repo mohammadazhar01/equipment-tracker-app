@@ -20,7 +20,7 @@ export const AuthProvider = ({ children }) => {
 
     useEffect(() => {
         checkAuth()
-    }, []);
+    }, [])
 
 
     const login = async (credentials) => {
@@ -29,7 +29,7 @@ export const AuthProvider = ({ children }) => {
         setUser(response.data.user)
 
         return response.data
-    };
+    }
 
     const register = async (userData) => {
         const response = await API.post("/user/register", userData)
@@ -37,13 +37,13 @@ export const AuthProvider = ({ children }) => {
         setUser(response.data.user)
 
         return response.data;
-    };
+    }
 
 
     const logout = async () => {
         await API.post("/auth/logout")
         setUser(null)
-    };
+    }
 
     return (
         <AuthContext.Provider
@@ -56,7 +56,7 @@ export const AuthProvider = ({ children }) => {
             }}>
                 {children}
         </AuthContext.Provider>
-    );
-};
+    )
+}
 
 export const useAuth = () => useContext(AuthContext)
