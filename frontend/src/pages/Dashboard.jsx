@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { Boxes, CircleCheckBig, Cog, MoveUpRight, Plus,X, Pencil, Trash2} from "lucide-react"
-
+import { Boxes, CircleCheckBig, Cog, MoveUpRight, Plus,X, Pencil, Trash2, CircleUser} from "lucide-react"
+import useSocket from "../hooks/useSocket";
 import api from "../api/axios";
 
 const statusStyles = {
@@ -16,6 +16,8 @@ export default function Dashboard() {
   const [statusFilter, setStatusFilter] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+  const isConnected = useSocket(setEquipment)
 
   const [showAddModal, setShowAddModal] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -128,7 +130,7 @@ export default function Dashboard() {
             )
           )
         } else {
-          // Create new equipment
+    
           const response = await api.post("/equipment", formData)
     
           const newEquipment =
@@ -216,13 +218,19 @@ export default function Dashboard() {
           </p>
         </div>
 
+        <div className="flex items-center gap-2">
+  
+</div>
+
         <div className="flex items-center gap-3">
-          <span className="h-2.5 w-2.5 rounded-full bg-green-500" />
+          <span className={`h-2.5 w-2.5 rounded-full ${isConnected ? "bg-green-500" : "bg-red-500"}`} />
+
           <span className="text-sm font-medium text-slate-600">
-            Live Updates
+            {isConnected ? "Live Updates" : "Disconnected"}
           </span>
+
           <div className="ml-4 flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700">
-            A
+            <CircleUser />
           </div>
         </div>
       </header>
