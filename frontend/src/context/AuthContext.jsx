@@ -9,7 +9,7 @@ export const AuthProvider = ({ children }) => {
 
     const checkAuth = async () => {
         try {
-            const response = await API.get("/auth/me")
+            const response = await API.get("/user/me")
             setUser(response.data.user)
         } catch (error) {
             setUser(null)
@@ -32,7 +32,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     const register = async (userData) => {
-        const response = await API.post("/auth/register", userData)
+        const response = await API.post("/user/register", userData)
 
         setUser(response.data.user)
 
